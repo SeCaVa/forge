@@ -1,0 +1,99 @@
+name: Juego
+
+# Compila de verdad el juego con todo lo que Forge escribe en él, y lo arranca.
+# Es la única prueba que pasa por el compilador del juego, y tarda bastante más que las demás. Solo se lanza a mano:
+# los minutos de GitHub se pagan, y lo mismo se hace en un ordenador con `prueba_completa` (docs/DESARROLLO.md).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: juego-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  juego:
+    name: Compila el juego (${{ matrix.nombre }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: Esmeralda en castellano
+            clave: castellano-0.3
+            juego: emerald
+            repo: https://github.com/SeCaVa/pokeemerald-expansion-castellano
+            etiqueta: v0.3
+          - nombre: Rojo Fuego en castellano
+            clave: castellano-0.3
+            juego: firered
+            repo: https://github.com/SeCaVa/pokeemerald-expansion-castellano
+            etiqueta: v0.3
+          - nombre: Esmeralda 1.17.1
+            clave: expansion-1.17.1
+            juego: emerald
+            repo: https://github.com/rh-hideout/pokeemerald-expansion
+            etiqueta: expansion/1.17.1
+    env:
+      CARPETA: /home/runner/juego
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Proyecto de prueba
+        run: cargo build --release -p forge-core --example prueba_completa
+      # Lo mismo que la app instala en el PC de quien la usa, ni un paquete más.
+      - name: Lo que la app pide para compilar
+        id: sistema
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y $(target/release/examples/prueba_completa --paquetes)
+          gcc=$(arm-none-eabi-gcc -dumpfullversion)
+          ld=$(arm-none-eabi-ld --version | head -n 1 | grep -oE '[0-9]+(\.[0-9]+)+' | head -n 1)
+          echo "compilador=$gcc-$ld" >> "$GITHUB_OUTPUT"
+      # El juego tal como viene tarda mucho en compilarse entero: se guardan sus piezas ya compiladas y cada vez
+      # solo se compila lo que Forge cambia.
+      - name: Las piezas del juego ya compiladas, si se guardaron
+        id: guardado
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.CARPETA }}
+          key: juego-1-${{ matrix.clave }}-${{ matrix.juego }}-gcc${{ steps.sistema.outputs.compilador }}
+      - name: Descarga el juego y lo compila tal como viene
+        if: steps.guardado.outputs.cache-hit != 'true'
+        env:
+          REPO: ${{ matrix.repo }}
+          ETIQUETA: ${{ matrix.etiqueta }}
+          META: ${{ matrix.juego == 'firered' && 'firered' || '' }}
+        run: |
+          rm -rf "$CARPETA" && mkdir -p "$CARPETA"
+          git clone --depth 1 --branch "$ETIQUETA" "$REPO" "$CARPETA/motor"
+          cd "$CARPETA/motor"
+          if ! make $META -j"$(nproc)" > ../original.log 2>&1; then
+            tail -n 120 ../original.log
+            exit 1
+          fi
+          tail -n 8 ../original.log
+          sha256sum "poke${{ matrix.juego }}.gba" | cut -d' ' -f1 > ../original.sha256
+          # El juego montado no se guarda en ningún sitio: bastan sus piezas, y cada compilación lo vuelve a montar.
+          rm -f "poke${{ matrix.juego }}.gba" "poke${{ matrix.juego }}.elf"
+          du -sh "$CARPETA"
+      - name: Guarda las piezas compiladas
+        if: steps.guardado.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.CARPETA }}
+          key: ${{ steps.guardado.outputs.cache-primary-key }}
+      - name: Todo lo que Forge escribe, compilado y arrancado
+        env:
+          REPO: ${{ matrix.repo }}
+          ETIQUETA: ${{ matrix.etiqueta }}
+          # Lee el proyecto como la app en Windows: muchos archivos de golpe (ver fsx.rs).
+          FORGE_LEER_DE_GOLPE: 1
+        run: |
+          target/release/examples/prueba_completa "$CARPETA/motor" "${{ matrix.juego }}" \
+            --repo "$REPO" --tag "$ETIQUETA" --rom-original "$(cat "$CARPETA/original.sha256")"

@@ -1,0 +1,939 @@
+{
+  "ui": {
+    "nav": "Guide",
+    "title": "Guide",
+    "lead": "How to make your game, in the order you make it. You don't have to read it all: go to what you need.",
+    "search": "What do you want to do? For example: add a shop",
+    "searchName": "Search the guide",
+    "clear": "Clear the search",
+    "index": "Chapters",
+    "none": "There's nothing about “{typed}”. Try another word or look through the chapters.",
+    "foundOne": "1 section talks about that",
+    "found": "{n} sections talk about that",
+    "go": "Take me there",
+    "goHelp": "Goes to the right place and shows you what to click",
+    "noProject": "With a project open, almost every step has a “Take me there”: it goes to the right place and shows you what to click.",
+    "tip": "Tip",
+    "next": "Next: {chapter}",
+    "previous": "Previous: {chapter}",
+    "back": "Back to “{name}”",
+    "help": "Help: {what}",
+    "whole": "See the whole chapter",
+    "less": "See just this section",
+    "close": "Close",
+    "first": "Is this your first time? The guide walks you through it from the beginning.",
+    "firstOpen": "Open the guide",
+    "skip": "a about add an and any anything are as at be but by can can't could do does doesn't doing don't for from get gets give go have has how i i'd i'm i've if in into is isn't it it's its let like made make makes making me mine my need new no not of on one or our own please put puts say says set should so some something than that that's the their them then there these they thing this to up us want wants we what what's when where where's which who whose why will with without won't would yes you your"
+  },
+  "figures": {
+    "patch": {
+      "alt": "The original game plus your patch makes your game",
+      "game": "The original game",
+      "gameHelp": "Each person brings their own",
+      "patch": "Your patch",
+      "patchHelp": "Just your changes",
+      "mine": "Your game"
+    },
+    "squares": {
+      "alt": "A house five tiles wide and four tiles high, on the grid of the map",
+      "wide": "5 tiles: 80 pixels",
+      "tall": "4 tiles: 64 pixels",
+      "player": "The player: 1 tile"
+    }
+  },
+  "first": {
+    "title": "Start here",
+    "lead": "Four steps to get something of your own up and running. They get checked off as you do them.",
+    "count": "{n} of {total}",
+    "how": "How to do it",
+    "done": "Done",
+    "todo": "To do",
+    "close": "Don't show this again",
+    "steps": {
+      "town": {
+        "name": "Create your town",
+        "help": "A map of your own, with the drawing of a town from the game to get going fast."
+      },
+      "talk": {
+        "name": "Add someone who talks",
+        "help": "A person who says whatever you want."
+      },
+      "fight": {
+        "name": "Have someone challenge you",
+        "help": "A trainer with their own team and their own lines."
+      },
+      "play": {
+        "name": "Try it out",
+        "help": "Open your town, choose a tile and take a walk around."
+      }
+    },
+    "all": "You have a game that works!",
+    "allHelp": "The rest is more of the same, little by little. The guide has a chapter for everything.",
+    "guide": "Open the guide",
+    "finish": "Close for good"
+  },
+  "chapters": {
+    "start": {
+      "title": "Before you start",
+      "lead": "What you're going to do, what you need and how to find your way around Forge.",
+      "parts": {
+        "hackrom": {
+          "title": "What a hackrom is",
+          "text": "It's a new game made from one that already exists. Here you start from Pokémon Emerald or Pokémon FireRed, which already come with the world, the battles and the menus. You change whatever you want: a few details or the whole adventure.\n\nYou don't hand out the game itself. What you share is a patch: a small file with nothing but your changes. Anyone who wants to play combines it with their own copy of the original game.",
+          "also": "hack rom romhack rom hack mod fangame fan game start begin beginner"
+        },
+        "need": {
+          "title": "What you need",
+          "text": "A computer with internet and a little time. You don't need to know how to code or draw.",
+          "steps": {
+            "pc": "Go to [[nav.setup]] and click the button with the same name. Forge installs the tools it needs. You do it once, but stay around: Windows asks for your permission and may ask you to restart. If it does, open Forge again and click the button once more.",
+            "emulator": "Choose which program you'll play with on your computer: a GBA emulator. mGBA is free and works really well. Tell Forge which one it is in [[nav.settings]], under [[settings.emulator]], and click [[settings.save]].",
+            "rom": "The day you want to share your game, you'll need your own copy of the original, the American version (USA). That goes in [[nav.settings]] too. You don't need it to create and test."
+          },
+          "also": "install setup requirements original rom emulator mgba windows linux ubuntu wsl"
+        },
+        "project": {
+          "title": "Create your project",
+          "text": "A project is one game of yours. You can have several.",
+          "steps": {
+            "new": "In [[nav.home]], click [[home.create]].",
+            "ask": "Answer the questions: what it's called, whether you start from [[home.emerald]] or [[home.firered]], and which language you want the base game in.",
+            "wait": "Click [[newProject.create]]. Forge downloads the base game, which takes a few minutes, and opens your project."
+          },
+          "tip": "The language can't be changed later. If your game is going to be in English, choose [[newProject.base.ingles]]: whatever you don't touch will be in English too.",
+          "also": "new start begin create game language"
+        },
+        "around": {
+          "title": "Finding your way around Forge",
+          "steps": {
+            "route": "When you open a project, you're in [[nav.sections.route]]: your game, stage by stage. Each stage says how things are now and has a button to change them. Go in order or jump into any one you like: at the top it tells you which one to go on with.",
+            "sections": "On the left you have everything in your game, always at hand: [[nav.sections.maps]], [[nav.sections.story]], [[nav.sections.mons]]… With [[nav.home]] you switch to another game.",
+            "top": "At the top right, [[project.test]] opens your game, [[project.build]] leaves it ready on your computer and [[project.export]] makes the file you share.",
+            "wizard": "You make changes in windows that ask one thing at a time. [[wizard.next]] moves you on and [[wizard.back]] lets you correct something. If you close one halfway, Forge warns you about what you'd lose.",
+            "asGame": "What you don't touch stays as it is in the original game, and almost everything you change can go back to how it was. With [[copias.abrir]] you can even go back to yesterday's project.",
+            "help": "The “?” on each screen, each stage and each window opens the section of this guide that talks about it. What you were doing waits for you behind it."
+          },
+          "also": "journey stages windows save wizard tabs help menu sidebar sections"
+        }
+      }
+    },
+    "town": {
+      "title": "Your first town in ten minutes",
+      "lead": "A town of your own where the game starts, from nothing to seeing it up and running. The first three sections are the ten minutes; the rest is for once you've got a taste for it.",
+      "parts": {
+        "town": {
+          "title": "Create the town",
+          "steps": {
+            "chapter": "Go to [[nav.sections.story]] and click [[story.first]]. A chapter is a part of your story: give it a name and, if you like, jot down what happens in it.",
+            "where": "When it asks where it happens, leave [[chapterWizard.where.new]] selected and click [[chapterWizard.saveNewPlace]].",
+            "name": "Give the place a name and, when it asks what it is, choose [[newMap.kind.town]].",
+            "tiles": "When it asks what to paint it with, choose [[newMap.tiles.game]]. You can get to your own pictures later on.",
+            "copy": "Choose to start with the same drawing as the game's town: it already comes with the ground, the houses and the doors.",
+            "make": "Click [[newMap.create]] and then [[newMap.openIt]]. There it is."
+          },
+          "tip": "That drawing doesn't come with the people, or with where the doors lead. That part is up to you.",
+          "also": "new map city place create make"
+        },
+        "begin": {
+          "title": "Make the game start there",
+          "text": "There's no way to get to a brand-new town yet. The quickest thing is to have the game start there.",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[journey.stages.start.name]] stage, click [[journey.change]].",
+            "where": "Choose [[startWizard.how.custom]], find your town in the list and click the tile where the player appears.",
+            "carry": "Answer the rest: how much money they have, whether they can run and whether they already have a Pokémon. If you're going to add battles, give them one.",
+            "save": "Click [[startWizard.save]]."
+          },
+          "tip": "Want to skip the professor's speech? In the [[journey.stages.speech.name]] stage, choose [[speechWizard.how.none]].",
+          "also": "beginning start starting point spawn tile money running shoes starter pokémon"
+        },
+        "firstTry": {
+          "title": "Try it out",
+          "steps": {
+            "test": "Click [[project.test]], at the top right. The first time takes a few minutes, because Forge builds the whole game. After that it's much faster.",
+            "play": "If you've chosen your emulator in [[nav.settings]], the game opens by itself. Start a new game and walk around your town."
+          },
+          "tip": "Test often. It's easier to track down a mistake when you've only changed one thing.",
+          "also": "play test run see game"
+        },
+        "paint": {
+          "title": "Change how it looks",
+          "steps": {
+            "open": "With your town open in [[nav.sections.maps]], click [[paint.open]].",
+            "piece": "The pieces are on the right: houses, trees, rocks, ground. Click the one you want.",
+            "put": "Click the spot on the map where it goes. For ground, drag; to fill an area all at once, use [[paint.tool.fill]].",
+            "undo": "Don't like it? [[paint.undo]]. It saves by itself, and [[paint.done]] takes you out."
+          },
+          "tip": "[[paint.tool.pick]] lets you grab part of a map and paint it somewhere else, or on another map.",
+          "also": "paint draw tiles tileset ground floor house tree porymap edit map editor"
+        },
+        "doors": {
+          "title": "Go inside the houses",
+          "text": "A door links two maps: the one outside and the one inside.",
+          "steps": {
+            "inside": "Create the inside: in [[nav.sections.maps]], click [[newMap.open]] and, when it asks what it is, choose [[newMap.kind.house]].",
+            "join": "When you're done, click [[newMap.linkDoor]]. If you already had both maps, open one, click [[mapMenu.open]] and then [[doorWizard.open]].",
+            "press": "Click the door, choose which map it leads to and click the spot where you arrive. It works both ways, going in and coming out."
+          },
+          "tip": "Painted a house and can't go in? Its door still needs to be linked.",
+          "also": "door warp interior indoors stairs cave exit leave enter building link"
+        },
+        "road": {
+          "title": "Connect your town to a route",
+          "text": "When two maps are connected, you walk from one to the other without a break.",
+          "steps": {
+            "make": "Create another map and, when it asks what it is, choose [[newMap.kind.route]].",
+            "join": "With either one open, click [[mapMenu.open]] and then [[connectWizard.open]].",
+            "place": "Choose the side and the other map, move it until the paths line up and click [[connectWizard.connect]]."
+          },
+          "tip": "There has to be a gap to walk through where they meet: if both maps end in trees, open one up with [[paint.open]].",
+          "also": "connection connect path road route join link"
+        },
+        "name": {
+          "title": "Give it a name, music and weather",
+          "steps": {
+            "open": "With the map open, click [[mapMenu.open]] and then [[place.open]].",
+            "what": "Choose what to change: [[place.part.name]], [[place.part.music]], [[place.part.weather]] or [[place.part.can]]. The rest stays as it is."
+          },
+          "tip": "A brand-new town has the name and the music of the map you made it from.",
+          "also": "sign popup name rename rain snow sun weather climate music song bike"
+        },
+        "map": {
+          "title": "The buttons on a map",
+          "text": "All the maps are in [[nav.sections.maps]]: yours first, and then the game's. With one open, the first three buttons are in sight, and what you do with the whole map is in [[mapMenu.open]]:",
+          "steps": {
+            "paint": "[[paint.open]] changes how it looks.",
+            "put": "[[cosas.add.open]] puts a person, a sign, an item or a PC on the tile you click.",
+            "test": "[[project.testHere]] starts a test game on the tile you click.",
+            "doors": "[[doorWizard.open]] makes a door lead to another map.",
+            "connect": "[[connectWizard.open]] joins another map to one of its sides.",
+            "resize": "[[resizeWizard.open]] makes it bigger or smaller.",
+            "wild": "[[wild.open]] says which creatures appear in it.",
+            "place": "[[place.open]] changes its name, its music and its weather.",
+            "base": "[[base.open]] changes or removes the people and the signs the game put there.",
+            "remove": "[[removeMap.open]] deletes one of yours, with everything you have put in it."
+          },
+          "also": "tools toolbar this map size resize bigger smaller expand delete remove map"
+        }
+      }
+    },
+    "people": {
+      "title": "People and what they say",
+      "lead": "The characters in your story: what they tell you, what they give you and what happens without talking to anyone.",
+      "parts": {
+        "talk": {
+          "title": "Add someone who talks",
+          "steps": {
+            "open": "In [[nav.sections.story]], in the place where they live, click [[story.addPerson]].",
+            "where": "Click the tile where they stand and choose what they look like.",
+            "name": "Give them a name so you can recognize them (it doesn't show up in the game) and say what they do while nobody is talking to them.",
+            "does": "What happens when you talk to them? Choose [[personWizard.does.say]].",
+            "write": "Write the way you'd speak. Next to it you can see the game's text box, with the lines already split.",
+            "save": "Look over the summary and click [[personWizard.save]]."
+          },
+          "tip": "To change what they say, click [[journey.change]] next to their name.",
+          "also": "character npc dialogue dialog text speak talk message line person people"
+        },
+        "gifts": {
+          "title": "Someone who gives you something or heals you",
+          "text": "You add them just like anyone else. The only difference is what you choose when Forge asks what happens when you talk to them:",
+          "steps": {
+            "item": "[[personWizard.does.item]]: they give it to you just once, and after that they say something else.",
+            "pokemon": "[[personWizard.does.pokemon]]: just once, too. It's the way to have someone hand over the first partner.",
+            "heal": "[[personWizard.does.heal]]: leaves the team as good as new. You can also make this the place the player goes back to after losing."
+          },
+          "also": "gift give item starter pokémon heal healer nurse center"
+        },
+        "alone": {
+          "title": "Things that happen by themselves",
+          "text": "A voice when you reach a place, a warning when you step on a tile, the scene that opens your game. Nobody has to talk to anybody.",
+          "steps": {
+            "open": "In [[nav.sections.story]], in the place where it happens, click [[story.addAuto]]. Or with the map open, in [[mapMenu.open]].",
+            "when": "Choose when it starts: [[autoWizard.when.arrive]] or [[autoWizard.when.tiles]].",
+            "what": "Choose what happens: [[autoWizard.does.tell]], [[autoWizard.does.hero]], [[cosas.auto.stop]] or [[autoWizard.does.blocks]].",
+            "save": "Answer whatever is left and click [[autoWizard.save]]."
+          },
+          "tip": "[[autoWizard.does.hero]] is good for starting without the professor: the player chooses whether they're a boy or a girl and types their name.",
+          "also": "event automatic script narrator trigger opening scene cutscene"
+        },
+        "theirs": {
+          "title": "The people who were already there",
+          "text": "The places in the original game come with their own people, signs and scenes. You can change those too.",
+          "steps": {
+            "open": "With one of the game's places open, click [[mapMenu.open]] and then [[base.open]].",
+            "pick": "Click someone, in the list or in the drawing.",
+            "change": "Change what they say, how they look or where they are, put something of yours in their place or remove them."
+          },
+          "tip": "Want the place to yourself? [[base.empty.open]] clears it out in one go, and [[base.restore.open]] brings it all back.",
+          "also": "original npcs delete remove empty clear change edit original text"
+        },
+        "scenes": {
+          "title": "A custom scene",
+          "text": "For anything that doesn't fit in a message: someone walking up, a question, the ground shaking, a trip. You put it together with blocks that snap into each other, and each one reads like a sentence.",
+          "steps": {
+            "open": "When you add someone, choose [[personWizard.does.blocks]]. When you're done, click [[personWizard.openBlocks]].",
+            "drag": "The blocks are on the left, in groups: [[blocks.categories.talk]], [[blocks.categories.move]], [[blocks.categories.give]]… Drag one out and snap it in under the first one.",
+            "order": "They happen from top to bottom, one after another.",
+            "once": "To have the game remember something, use a mark. You'll find marks in [[blocks.categories.logic]]: that's how you can make something different happen the second time.",
+            "check": "Click [[scene.check]]: if something is wrong, Forge tells you which block it is. [[npc.back]] takes you out. It saves by itself."
+          },
+          "also": "blocks script scripting flag variable event cutscene question move condition scratch blockly"
+        },
+        "story": {
+          "title": "Put your story in order",
+          "text": "The chapters are your outline. They organize the work, and on their own they don't change anything in the game.",
+          "steps": {
+            "chapter": "In [[nav.sections.story]], click [[story.addChapter]].",
+            "place": "With [[story.addPlace]] you give it its places: a new one or one that already exists.",
+            "order": "The arrows on each chapter change the order, and [[story.edit]] lets you correct your notes."
+          },
+          "also": "chapter outline plot story order organize"
+        }
+      }
+    },
+    "fights": {
+      "title": "Battles and badges",
+      "lead": "Who challenges you, who gives you a badge, who blocks your way and what comes out of the grass.",
+      "parts": {
+        "trainer": {
+          "title": "A trainer who challenges you",
+          "steps": {
+            "open": "In [[nav.sections.story]], in the place where they are, click [[story.addPerson]] and say where they stand and what they look like.",
+            "does": "What happens when you talk to them? Choose [[personWizard.does.battle]].",
+            "team": "Choose their battle picture, their name and their Pokémon: one to six, in the order they send them out.",
+            "words": "Write what they say when they challenge you, when they lose and afterward.",
+            "when": "Choose when they stop you, [[personWizard.when.sight]] or [[personWizard.when.talk]], and how well they battle."
+          },
+          "tip": "You need a Pokémon to battle. Give the player one in [[journey.stages.start.name]], or have someone give them one earlier on.",
+          "also": "battle fight rival team trainer opponent enemy"
+        },
+        "leader": {
+          "title": "A leader and their badge",
+          "text": "A leader is a trainer who gives you something the first time you beat them.",
+          "steps": {
+            "make": "Make a trainer like any other and choose [[personWizard.when.talk]]: that way they wait for you to come to them.",
+            "prize": "When it asks whether they give anything when they lose, choose [[cosas.prize.badge]] or [[cosas.prize.both]].",
+            "badge": "Say which of the eight it is. Forge tells you what the player can do once they have it."
+          },
+          "tip": "Badges affect other things: what the shops sell, who blocks the way and the level cap in [[datos.stages.rules.name]].",
+          "also": "gym leader badge gym prize reward"
+        },
+        "guard": {
+          "title": "Someone who won't let you pass",
+          "steps": {
+            "open": "Add someone and, when it asks what happens when you talk to them, choose [[cosas.person.does.guard]].",
+            "needs": "Say what it takes to get past: [[cosas.needs.badge]], [[cosas.needs.has_item]], [[cosas.needs.money]]…",
+            "spot": "Put them in a gap just one tile wide, so there's no walking around them."
+          },
+          "tip": "When you have what they ask for and talk to them, they step aside for good.",
+          "also": "guard block blocked roadblock path way toll key"
+        },
+        "wild": {
+          "title": "Wild Pokémon",
+          "steps": {
+            "open": "With the place open in [[nav.sections.maps]], click [[mapMenu.open]] and then [[wild.open]].",
+            "where": "Choose what you want to change: the grass, the water, the fishing, the rocks. You only see what that map has.",
+            "who": "Choose who appears, between which levels and how common they are."
+          },
+          "tip": "If you don't see the grass, the map has no tall grass: paint some first.",
+          "also": "grass encounters encounter rate catch capture fish fishing cave wild"
+        },
+        "gameTrainers": {
+          "title": "The game's trainers",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[journey.stages.story.name]] stage, click [[base.trainers.open]].",
+            "pick": "Find them by their name, their class or the place where they are. You can change their name, their picture, their team and how well they battle."
+          },
+          "also": "original gym leaders elite four rival champion edit team"
+        }
+      }
+    },
+    "shops": {
+      "title": "Shops and items",
+      "lead": "What you buy, what you find and what you make up.",
+      "parts": {
+        "shop": {
+          "title": "Add a shop",
+          "steps": {
+            "open": "Add someone and, when it asks what happens when you talk to them, choose [[cosas.person.does.shop]].",
+            "goods": "Choose [[cosas.goods.basic]] or [[cosas.goods.grows]], then remove whatever you like or add more with [[cosas.goods.add]].",
+            "when": "For each thing, say when it goes on sale: [[cosas.goods.always]] or once the player has a certain number of badges. That way the shop grows along with the story."
+          },
+          "tip": "Each item has its own price. You change them in [[nav.sections.things]].",
+          "also": "sell buy store clerk shopkeeper mart price"
+        },
+        "things": {
+          "title": "Signs, items on the ground and PCs",
+          "steps": {
+            "open": "In [[nav.sections.story]], in the place where it goes, click [[cosas.add.openStory]].",
+            "what": "Choose what it is: [[cosas.add.sign]], [[cosas.add.item]], [[cosas.add.pc]] or [[cosas.add.look]].",
+            "where": "Click the tile and answer what it asks. An item can be [[cosas.wizard.seen]] or [[cosas.wizard.hidden]], and it can only be picked up once."
+          },
+          "also": "sign signpost poké ball floor ground hidden computer statue item pickup"
+        },
+        "item": {
+          "title": "Invent an item",
+          "steps": {
+            "open": "In [[nav.sections.things]], click [[datos.items.add]].",
+            "does": "What's it for? [[datos.items.does.like]], like a potion that heals more; or [[datos.items.does.story]], like a letter or a key.",
+            "rest": "Give it a name and a description, and choose what drawing it has.",
+            "use": "Now make it show up: have someone give it to you, leave it on the ground or have someone ask for it before they let you pass."
+          },
+          "tip": "With [[datos.items.changeOne]] you can tweak the ones the game already has: their name, their price, how much they heal.",
+          "also": "new item object potion key letter price"
+        },
+        "move": {
+          "title": "Invent a move",
+          "steps": {
+            "open": "In [[nav.sections.things]], click [[datos.moves.add]].",
+            "like": "Say which of the game's moves it's like: it'll do the same thing and look the same.",
+            "parts": "Change whatever you want: the name, the type, the power, the accuracy.",
+            "teach": "Teach it to someone: in [[nav.sections.mons]], change the moves of one of your Pokémon or one of the game's."
+          },
+          "also": "attack new move power technique accuracy"
+        }
+      }
+    },
+    "creatures": {
+      "title": "Your creatures",
+      "lead": "Pokémon you've invented, and the game's own the way you like them.",
+      "parts": {
+        "mon": {
+          "title": "Invent a Pokémon",
+          "steps": {
+            "open": "In [[nav.sections.mons]], click [[mons.add]].",
+            "base": "Give it a name and choose which Pokémon it's like. It starts out just like that one, and then you change whatever you want.",
+            "look": "Choose how it looks: the same drawing, the same one in another color, [[monWizard.look.own]] or [[monWizard.look.hand]].",
+            "parts": "Check what else is its own: [[monWizard.parts.types]], [[monWizard.parts.stats]], [[monWizard.parts.moves]], [[monWizard.parts.evolution]]… You're only asked about what you check.",
+            "make": "Click [[monWizard.create]]."
+          },
+          "tip": "It isn't in your game yet: now you have to put it somewhere.",
+          "also": "fakemon creature species new invent create evolution"
+        },
+        "meet": {
+          "title": "Make it appear in your game",
+          "text": "It's in every list, along with the others. You have four ways:",
+          "steps": {
+            "wild": "In the wild: open a place and, in [[mapMenu.open]], click [[wild.open]].",
+            "gift": "As a gift: add someone and choose [[personWizard.does.pokemon]].",
+            "team": "On a trainer's team: when you choose their Pokémon.",
+            "first": "From the start: in the [[journey.stages.start.name]] stage."
+          },
+          "also": "obtain catch capture starter appear encounter"
+        },
+        "gameMon": {
+          "title": "Change the game's Pokémon",
+          "steps": {
+            "open": "In [[nav.sections.mons]], under [[datos.mons.title]], click [[datos.mons.changeOne]].",
+            "pick": "Choose which one and check what you want to change: its types, its stats, its moves, how hard it is to catch…",
+            "back": "It changes everywhere at once. If you have second thoughts, [[datos.back]] puts it back the way it came."
+          },
+          "also": "edit stats base stats type evolution ability nerf buff"
+        },
+        "dexOrder": {
+          "title": "Sort the Pokédex",
+          "steps": {
+            "open": "In [[nav.sections.mons]], under [[dexOrder.title]], click [[journey.change]].",
+            "who": "Choose who is in it: everyone, yours up front, or only the ones you put in.",
+            "list": "The list comes filled in to match your adventure, with the starters at the top. Move whoever you like, or type the number they should have."
+          },
+          "tip": "If you add others to your adventure later on, [[dexOrder.again]] does it over.",
+          "also": "number numbering regional list starters first order sort dex"
+        }
+      }
+    },
+    "drawing": {
+      "title": "Draw",
+      "lead": "Pixel by pixel inside Forge, or with pictures you already have.",
+      "parts": {
+        "draw": {
+          "title": "Draw pixel by pixel",
+          "steps": {
+            "open": "In [[nav.sections.drawings]], click [[drawings.add]].",
+            "what": "Choose what: [[drawWizard.what.pokemon]], [[drawWizard.what.person]], [[drawWizard.what.trainer]], [[drawWizard.what.hero]], [[drawWizard.what.item]]…",
+            "who": "If it asks you, choose between [[drawWizard.fresh.old]] and [[drawWizard.fresh.new]].",
+            "paint": "Draw. If it has several poses, you can see it moving right next to it.",
+            "save": "Click [[drawWizard.save]] or, if it's someone new, [[drawWizard.create]]."
+          },
+          "tip": "Changing a color changes it in the whole drawing. It's the quickest way to make something look like something else.",
+          "also": "sprite pixel art canvas paint colors palette graphics drawing"
+        },
+        "motion": {
+          "title": "Make a Pokémon move",
+          "text": "When they come out, Pokémon open their mouths, jump, shake… You choose what each of them does, be it one of the game's or yours.",
+          "steps": {
+            "open": "In [[nav.sections.drawings]], click [[motion.new]] and pick which one.",
+            "poses": "Say how its two pictures from the front take turns. If it only has one, [[motion.second]] takes you to draw it.",
+            "does": "Choose what it does when it comes out. You see them all with your Pokémon, just as it will be in the game.",
+            "wait": "Say when it starts to move.",
+            "back": "Choose what it does seen from behind and click [[motion.keep]]."
+          },
+          "tip": "Short movements are easier on the eye: the ones in the game usually take a second.",
+          "also": "animation animate sprite movement anim moving jump shake pose"
+        },
+        "loop": {
+          "title": "Make things that move by themselves",
+          "text": "A banner, a windmill, a bonfire, a fish in a puddle… They move all the time on the map, with your drawings.",
+          "steps": {
+            "open": "In [[nav.sections.drawings]], press [[loop.add]]. You can start from something in the game or from a blank sheet.",
+            "count": "Say how many drawings its movement has: with two it blinks, with four a pinwheel spins.",
+            "draw": "Draw them one by one. [[draw.animate.open]] makes them out of the first one, and with [[draw.strip.open]] a GIF will do.",
+            "pace": "Choose the pace they go at and whether it rests between rounds.",
+            "put": "Press [[loop.put]] and choose the tile. It is also in [[cosas.add.open]], in any place."
+          },
+          "tip": "On the map it only takes up the bottom tile: one can walk behind the rest.",
+          "also": "animation animate sprite movement anim object flag windmill fire bonfire gif moving overworld npc"
+        },
+        "inPlace": {
+          "title": "Draw your pieces, your title screen or your scenes",
+          "text": "Wherever Forge asks for a picture, you can also make it right there with [[drawImage.open]].",
+          "steps": {
+            "piece": "For the maps, in [[paint.upload]]. You say how many tiles it takes up and draw it.",
+            "cover": "For the title screen, when you choose the logo or the background.",
+            "scene": "For your intro or a film, when it asks what's on the screen in the scene."
+          },
+          "tip": "[[drawImage.touch]] opens the one you already have so you can fix it. If it has more than fifteen colors, the ones that look alike are merged.",
+          "also": "create make picture image house tree logo background scene retouch fix edit"
+        },
+        "bring": {
+          "title": "Bring in a picture of yours",
+          "text": "If you'd rather draw in another program, Forge's canvas is also where you bring the picture in.",
+          "steps": {
+            "bring": "With the drawing open, click [[drawWizard.bring]].",
+            "poses": "It goes into the pose you have in front of you. If the picture has all the poses in a row, they all go in at once.",
+            "out": "[[drawWizard.export]] takes the drawing out so you can keep going somewhere else. Then you bring it back in the same way."
+          },
+          "tip": "A PNG with a transparent background works best. The console shows only a few colors at a time: if there are more, Forge merges the ones that look alike.",
+          "also": "import image png aseprite photo editor export sprite"
+        },
+        "back": {
+          "title": "Go back to the game's drawing",
+          "steps": {
+            "open": "In [[nav.sections.drawings]], look at the [[drawings.changed]] list.",
+            "original": "Click [[drawings.original]] next to the one you want. You lose whatever you'd drawn on it."
+          },
+          "also": "undo restore revert original"
+        }
+      }
+    },
+    "ownMaps": {
+      "title": "Maps with your pictures",
+      "lead": "Your houses, your trees and your ground, turned into pieces to paint with.",
+      "parts": {
+        "piece": {
+          "title": "A house, a tree or some ground of your own",
+          "text": "A map is made of tiles of 16×16 pixels, the space the player takes up. A house five tiles wide measures 80 pixels.",
+          "steps": {
+            "open": "With your map open, click [[paint.open]] and, in the list of pieces, [[paint.upload]].",
+            "pick": "Choose the picture or click [[drawImage.open]]. Forge shows you how it'll look in the game.",
+            "walk": "Answer what it asks: whether to remove the background, whether you can walk on it, whether it has a door.",
+            "add": "Click [[ownTiles.add]]. You'll find it in [[paint.piecesMine]], at the top of the list."
+          },
+          "tip": "If the map uses the graphics of one of the game's places, it first asks whether to switch it to yours. You can undo that.",
+          "also": "tileset tiles import upload draw custom graphics image picture house png"
+        },
+        "whole": {
+          "title": "A whole map of your own",
+          "steps": {
+            "new": "In [[nav.sections.maps]], click [[newMap.open]]. When it asks what you're going to paint it with, choose [[newMap.tiles.own]].",
+            "kind": "Choose [[ownMaps.kind.basic]], which is the easiest, or [[ownMaps.kind.whole]].",
+            "name": "Give that group of pictures a name. It works for every map in the same style: a town, a forest, the insides of buildings.",
+            "floor": "Open the map, click [[paint.open]] and upload some ground before anything else. After that, the houses and the trees."
+          },
+          "tip": "Don't jump from group to group if you don't need to: the pictures in one don't show up on the maps of another.",
+          "also": "custom tileset group graphics forest interior indoors"
+        },
+        "alive": {
+          "title": "Edges, things that move and special tiles",
+          "text": "When you add a picture, Forge asks about this too. If it doesn't apply to yours, just move on.",
+          "steps": {
+            "moves": "Does it move? A windmill, a flag, the water: bring all the poses in a row or one picture for each, or draw them right there.",
+            "edges": "Is it ground with edges? A path or a pond: you paint the shape you want and the edges fall into place by themselves.",
+            "does": "Does anything happen on it? Grass where Pokémon appear, water you can surf on, ice you slide on, a ledge you jump off."
+          },
+          "also": "animation animated water grass ice autotile edge ledge"
+        },
+        "border": {
+          "title": "What you see around it",
+          "text": "Near the edge of the map, you can see a bit of what's outside it. It's usually trees, water or rocks.",
+          "steps": {
+            "open": "With the map open, click [[paint.open]] and then [[ownMaps.border.open]].",
+            "pick": "Choose [[ownMaps.border.piece]] or [[ownMaps.border.square]].",
+            "put": "See how it looks and click [[ownMaps.border.put]]."
+          },
+          "also": "border limit boundary outside margin"
+        }
+      }
+    },
+    "opening": {
+      "title": "The intro and the title screen",
+      "lead": "What you see when you turn the game on and what you see when you finish it.",
+      "parts": {
+        "cover": {
+          "title": "The title screen",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[journey.stages.title.name]] stage, click [[journey.change]].",
+            "how": "Choose [[coverWizard.how.custom]].",
+            "each": "Answer one part at a time: the logo, the background, the words and the music. At each question you see how it's coming along."
+          },
+          "tip": "For the logo, a PNG with a transparent background is best, or draw it in Forge.",
+          "also": "title logo screen press start background cover"
+        },
+        "intro": {
+          "title": "Your own intro",
+          "steps": {
+            "open": "In [[journey.stages.title.name]], when it asks about the intro, choose [[coverWizard.intro.mine]] and click [[coverWizard.intro.mineMake]].",
+            "scenes": "Add scenes with [[movie.scenes.add]], up to twelve. They play from top to bottom.",
+            "scene": "Each scene has a picture, that you bring or draw right there, or a color, whatever you want to write and how long it lasts. Someone can also appear in front.",
+            "see": "Choose the music and watch the whole thing before you save it: it's exactly what you'll see in the game."
+          },
+          "tip": "The game's screen is 240×160 pixels. A picture with that shape doesn't get cropped.",
+          "also": "video film movie animation opening credits scenes"
+        },
+        "ending": {
+          "title": "The ending and other films",
+          "text": "With those same scenes you can tell something in the middle of the story or end the game.",
+          "steps": {
+            "scene": "For the ending, put someone right after the last battle and, when it asks what happens when you talk to them, choose [[personWizard.does.blocks]].",
+            "block": "Among their blocks, add [[blocks.movie.m0]]. It's in [[blocks.categories.screen]].",
+            "new": "Click the empty slot in the block and then [[movie.pick.new]].",
+            "after": "Say what happens when it's over: [[movie.after.play]], [[movie.after.credits]] or [[movie.after.title]]."
+          },
+          "tip": "The game isn't saved when the credits roll or when it ends. Have someone tell the player to save beforehand.",
+          "also": "final ending credits finish movie film end"
+        },
+        "speech": {
+          "title": "The professor's speech",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[journey.stages.speech.name]] stage, click [[journey.change]].",
+            "how": "With [[speechWizard.how.custom]] you rewrite what the professor says, moment by moment.",
+            "none": "With [[speechWizard.how.none]] the game starts right away, and you say who the hero is."
+          },
+          "also": "professor oak birch beginning name boy girl rival"
+        },
+        "menus": {
+          "title": "The menus",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[journey.stages.menus.name]] stage, click [[journey.change]] and choose [[menusWizard.how.custom]].",
+            "what": "Check what you want to change: [[menusWizard.parts.first]], [[menusWizard.parts.pause]], [[menusWizard.parts.options]], [[menusWizard.parts.screen]] or [[menusWizard.parts.battle]].",
+            "words": "Change the words. Next to them you see the menu just as it'll look, and if something doesn't fit, Forge tells you.",
+            "tones": "With [[menusWizard.parts.tones]], the team, the bag, the shop, the Pokédex and the rest take the color you choose."
+          },
+          "also": "continue start pause options pokédex frame text speed fight run safari battle color team bag shop box"
+        }
+      }
+    },
+    "music": {
+      "title": "Music and sounds",
+      "lead": "Your songs, where they play and the cry of each creature.",
+      "parts": {
+        "song": {
+          "title": "Bring in a song",
+          "steps": {
+            "open": "In [[nav.sections.sounds]], click [[sonido.add]].",
+            "file": "Click [[sonido.pickFile]]: a MIDI or an audio file. [[sonido.song.hear]] lets you know how it'll sound in the game.",
+            "repeat": "Say what happens when it ends: [[sonido.song.repeats.whole]], [[sonido.song.repeats.part]], so the opening doesn't repeat, or [[sonido.song.repeats.once]].",
+            "loud": "Say how loud it plays. If it's an audio file, also how much room it can take up.",
+            "save": "Give it a name and click [[sonido.song.save]]."
+          },
+          "also": "music song midi mp3 audio import soundtrack"
+        },
+        "midi": {
+          "title": "MIDI or audio?",
+          "text": "There are two kinds of file, and they sound different:",
+          "steps": {
+            "midi": "A MIDI holds the notes, not the sound. The game's own instruments play it, so it sounds like the game's music, and it takes up next to nothing. For most songs it's the best choice.",
+            "audio": "An audio file (MP3, WAV, OGG, M4A…) sounds exactly as it is, vocals and all. It takes up almost 1 MB per minute, so it's better to have just a few, and short ones.",
+            "half": "Is an audio file too big to fit? With [[sonido.song.half]] it takes up less room and sounds a little worse."
+          },
+          "tip": "Use music you've made yourself or that you're allowed to share.",
+          "also": "file mp3 wav ogg quality size space format instruments"
+        },
+        "plays": {
+          "title": "Make it play",
+          "text": "A song you've just brought in doesn't play anywhere yet. It's at the top of the list whenever you choose music:",
+          "steps": {
+            "place": "In a place: open it and, in [[mapMenu.open]], click [[place.open]].",
+            "cover": "On the title screen and in your intro: in the [[journey.stages.title.name]] stage.",
+            "battles": "In battles: [[sonido.battlesChange]]. Each of your trainers can have their own.",
+            "scene": "In a scene made with blocks: in [[blocks.categories.screen]]."
+          },
+          "also": "add music change music town battle music theme title screen"
+        },
+        "cry": {
+          "title": "Change a cry",
+          "steps": {
+            "open": "In [[nav.sections.sounds]], click [[sonido.criesChange]] and choose which one.",
+            "how": "It can be [[sonido.cry.other]], [[sonido.cry.changed]] or [[sonido.cry.own]]."
+          },
+          "tip": "Record a noise with your phone: Forge keeps two seconds at most and makes it as loud as the others.",
+          "also": "cry sound voice pokémon record"
+        }
+      }
+    },
+    "rules": {
+      "title": "The rules",
+      "lead": "How hard the game is and other ways it behaves.",
+      "parts": {
+        "rules": {
+          "title": "Change the rules",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[datos.stages.rules.name]] stage, click [[journey.change]].",
+            "mark": "Check whatever you don't want to be like the original: [[datos.rules.what.difficulty]], [[datos.rules.what.cap]], [[datos.rules.what.share]]…",
+            "ask": "Answer how you want each thing and click [[datos.save]]."
+          },
+          "tip": "They also work in a game that's already under way, so you can fine-tune them while you test.",
+          "also": "difficulty level cap experience exp hm tm poison shiny hard easy"
+        },
+        "ideas": {
+          "title": "Which rules should I choose?",
+          "text": "If you don't know where to start, here are three ideas:",
+          "steps": {
+            "easy": "For someone playing for the first time: the difficulty on [[datos.rules.difficulty.easy]] and experience for [[datos.rules.share.team]].",
+            "hard": "For a challenge: [[datos.rules.difficulty.hardest]] and [[datos.rules.what.cap]], so nobody wins just by training a lot.",
+            "quick": "To get straight to the point: [[datos.rules.what.speed]] and [[datos.rules.what.hms]]."
+          },
+          "also": "advice balance difficulty"
+        }
+      }
+    },
+    "world": {
+      "title": "The world of your game",
+      "lead": "What things are called, what kinds of people there are and what you see in battles.",
+      "parts": {
+        "words": {
+          "title": "Your own words",
+          "text": "What if the creatures in your world aren't called Pokémon? You change it in just one place, and the whole game talks that way: the people, the menus, the battles and the items.",
+          "steps": {
+            "open": "In [[nav.sections.route]], in the [[mundo.stages.world.name]] stage, click [[mundo.openWords]].",
+            "mark": "Check what goes by another name: the creatures, what you throw to catch them, the gyms, the bag, the region… With [[mundo.words.what.others]] you can change any other word.",
+            "write": "Write each word the way it would appear in the middle of a sentence, for one and for several.",
+            "look": "Look at the examples: that's how the game will read. If something doesn't fit, Forge tells you. Click [[mundo.save]]."
+          },
+          "tip": "The next time you test the game, it'll take longer than usual: Forge has to redo almost all the text.",
+          "also": "rename change name pokémon region words translate vocabulary"
+        },
+        "noPokemon": {
+          "title": "A world without Pokémon",
+          "text": "The words are half of it. Anything that's drawn is changed separately, and a few letters drawn into the menus can't be changed yet:",
+          "steps": {
+            "words": "What you read: [[mundo.openWords]].",
+            "mons": "The creatures: invent your own in [[nav.sections.mons]] and put them in the grass, on the teams and at the start.",
+            "cover": "The logo, the background and the intro: in the [[journey.stages.title.name]] stage.",
+            "drawn": "The balls, the badges and the Trainer Card: [[mundo.openDrawings]]."
+          },
+          "tip": "Even if you never mention it, on the inside it's still a Pokémon game. You share it the same way: just the patch.",
+          "also": "remove pokémon original own invented new world fakemon my game nameless"
+        },
+        "trainerClass": {
+          "title": "Invent a trainer class",
+          "text": "It's what comes before the name in battles: Fisherman, Lamplighter…",
+          "steps": {
+            "open": "In the [[mundo.stages.world.name]] stage, click [[mundo.openClass]].",
+            "ask": "Say what it's called, how much money it gives when it loses and what music it arrives with.",
+            "use": "Choose it when you have someone challenge you: it's at the top of the list."
+          },
+          "also": "trainer type new class"
+        },
+        "backdrop": {
+          "title": "A battle background",
+          "steps": {
+            "open": "In the [[mundo.stages.world.name]] stage, click [[mundo.openBackdrop]].",
+            "from": "Give it a name and choose where it comes from: [[mundo.backdrops.from.image]], [[mundo.backdrops.from.game]] or [[mundo.backdrops.from.blank]].",
+            "where": "Say which battles it appears in (in the grass, in caves, in gyms…) and in which places.",
+            "touch": "When you're done, [[mundo.backdrops.retouch]] lets you change it pixel by pixel."
+          },
+          "tip": "A picture 240 wide by 112 high fits exactly, with nothing cropped.",
+          "also": "background backdrop battle scenery terrain"
+        },
+        "worldArt": {
+          "title": "The balls, the badges and the grass",
+          "text": "The little things can be drawn too: they're what makes a game feel like yours.",
+          "steps": {
+            "open": "In the [[mundo.stages.world.name]] stage, click [[mundo.openDrawings]].",
+            "which": "Choose which part ([[drawings.scene.world.balls]], [[drawings.scene.world.card]], [[drawings.scene.world.balloons]]…) and then which one.",
+            "draw": "Paint over it or change its colors, and click [[drawWizard.save]]."
+          },
+          "tip": "To go back to the game's own, find it in [[nav.sections.drawings]] and click [[drawings.original]].",
+          "also": "poké ball bag trainer card balloon emote exclamation dust footprints effects menu"
+        }
+      }
+    },
+    "testing": {
+      "title": "Test your game",
+      "lead": "From the beginning, from a tile or from any moment you want.",
+      "parts": {
+        "test": {
+          "title": "Test the whole game",
+          "steps": {
+            "test": "Click [[project.test]], at the top right.",
+            "wait": "Forge builds the game and checks that it starts. The first time takes a few minutes; after that, much less.",
+            "play": "Your emulator opens. If it doesn't, choose which one it is in [[nav.settings]]."
+          },
+          "tip": "In a test game, hold R and press START: a menu comes up that takes you to any map. People who play with your patch won't have it.",
+          "also": "build compile play run emulator debug menu"
+        },
+        "here": {
+          "title": "Test from a tile",
+          "text": "To see a scene without playing through everything before it.",
+          "steps": {
+            "open": "With the map open, click [[project.testHere]].",
+            "press": "Click the tile where you want to appear.",
+            "how": "When it asks what moment you start at, choose [[copias.probar.como.normal]] and click [[project.test]]. The new game starts right there, with no intro."
+          },
+          "tip": "It only counts for that test. With [[project.test]] the game goes back to starting where it always does.",
+          "also": "test map quick scene"
+        },
+        "moment": {
+          "title": "Test from any moment",
+          "text": "What if the scene happens with three badges and a level 30 team? You don't have to play your way there.",
+          "steps": {
+            "open": "Click [[project.testHere]] and then click the tile.",
+            "steps": "Choose [[copias.probar.como.pasos]] and say what team you have, how many badges, how much money and which items.",
+            "story": "Say which chapter you've reached. Everything before it is left as if you'd played it: the gifts picked up and the trainers beaten.",
+            "keep": "At the end you can give it a name. Next time you'll find it in [[copias.probar.como.guardadas]]."
+          },
+          "tip": "If you've saved from inside the game, [[copias.probar.como.seguir]] picks up where you left off.",
+          "also": "situation saved save badges team level skip ahead cheats"
+        }
+      }
+    },
+    "copies": {
+      "title": "Copies of your project",
+      "lead": "For trying things without fear and for taking your project to another computer.",
+      "parts": {
+        "copy": {
+          "title": "Save a copy",
+          "text": "Forge makes copies by itself: when you open the project and before a big change. It keeps the latest ones; the ones with a name are never deleted.",
+          "steps": {
+            "open": "Click [[copias.abrir]], at the top right.",
+            "name": "Click [[copias.guardar]] and give it a name that means something to you, like “Before the final battle”."
+          },
+          "tip": "Want to keep one that Forge made? Click it and then [[copias.ponerNombre]]: now it won't be deleted.",
+          "also": "backup save version copy"
+        },
+        "goBack": {
+          "title": "Go back to how it was",
+          "steps": {
+            "open": "Click [[copias.abrir]]. Each one says when it's from and what has changed since then.",
+            "pick": "Click the one you want and read what gets removed and what comes back. Nothing has changed yet.",
+            "sure": "Click [[copias.volver]] and then [[copias.volverSi]]. The whole project changes."
+          },
+          "tip": "Before going back, Forge saves how things are right now. If it wasn't what you wanted, that copy will be the first one in the list.",
+          "also": "undo restore recover revert go back yesterday"
+        },
+        "file": {
+          "title": "Take your project with you in a file",
+          "text": "To keep working on another computer or so someone can help you.",
+          "steps": {
+            "open": "Click [[copias.abrir]] and then [[copias.llevar.abrir]].",
+            "who": "Say who it's for, if it asks you: [[copias.llevar.paraMi]] or [[copias.llevar.paraOtro]]. Then, [[copias.llevar.elegir]].",
+            "other": "On the other computer, in [[nav.home]], look for [[copias.traer.titulo]] and click [[copias.traer.boton]]."
+          },
+          "tip": "That file isn't for publishing: it has pieces of the original game in it. For people to play, there's the patch. And if someone else gives you a file like that, only open it if you trust them.",
+          "also": "move transfer another computer share project zip"
+        }
+      }
+    },
+    "share": {
+      "title": "Share without getting into trouble",
+      "lead": "How to make the patch, what you can hand out and how other people play it.",
+      "parts": {
+        "patch": {
+          "title": "Create the patch",
+          "steps": {
+            "rom": "In [[nav.settings]], add your copy of the game you started from: [[settings.baseEmerald]] or [[settings.baseFirered]]. Click [[settings.save]].",
+            "export": "With your project open, click [[project.export]], at the top right, and choose where to save it. Forge exports a file there that ends in .bps.",
+            "wait": "Forge builds the final version and creates the patch. When it's done, it tells you where it is."
+          },
+          "tip": "Before you share it, play it from the beginning.",
+          "also": "export bps publish upload release share finish"
+        },
+        "legal": {
+          "title": "What you can share and what you can't",
+          "steps": {
+            "patch": "Yes: the file that ends in .bps. It has your changes in it, and it's no use at all without the original game.",
+            "rom": "No: the files that end in .gba, whether it's the original or your own built game. Both have a game inside that isn't yours.",
+            "project": "Not this either: the project saved in a file. It's for you or for whoever helps you, and it has pieces of the original game in it.",
+            "money": "Don't sell it or ask for money to download it.",
+            "others": "Other people's drawings and music, only with their permission. And put their names in the credits.",
+            "fans": "Always say that it's a game made by fans and that it isn't official."
+          },
+          "also": "legal law rights nintendo takedown permission money charge sell copyright"
+        },
+        "players": {
+          "title": "How other people play it",
+          "text": "Put this next to your patch and you'll save yourself a lot of questions:",
+          "steps": {
+            "say": "Say which game it's made from: Pokémon Emerald or Pokémon FireRed, the American version (USA).",
+            "apply": "Each person combines their own copy with your .bps in a patching program; Floating IPS is free. Out comes your game, and they open it in their emulator.",
+            "check": "If the program complains, their copy isn't the same as yours. Forge gives you a number to check it with when you create the patch: [[export.crcBase]]."
+          },
+          "also": "apply patch instructions players crc flips"
+        }
+      }
+    },
+    "trouble": {
+      "title": "If something goes wrong",
+      "lead": "It's almost always the last thing you changed. And it can almost always be fixed.",
+      "parts": {
+        "build": {
+          "title": "Forge can't build the game",
+          "steps": {
+            "read": "Read the message at the top. If the problem is in a scene, a map or a Pokémon of yours, click it and Forge takes you there to fix it.",
+            "last": "If it doesn't tell you what to change, remove the last thing you added and try again.",
+            "room": "If you're low on disk space or memory, close some programs, delete what you don't need and click it again: it picks up where it left off.",
+            "copy": "Did it work yesterday? In [[copias.abrir]] you can go back to how it was."
+          },
+          "also": "error compile build fails failed not working broken"
+        },
+        "stuck": {
+          "title": "The game freezes or the screen goes black",
+          "steps": {
+            "seen": "When you test, Forge checks that the game starts. If it freezes, it shows you the last picture it saw.",
+            "last": "Remove the last thing you added and test. If it works now, put it back little by little until you find what breaks it.",
+            "here": "To test just one spot, use [[project.testHere]]: it's faster than playing from the beginning.",
+            "copy": "If you can't find it, in [[copias.abrir]] you can go back to a copy from when it worked."
+          },
+          "tip": "If it only happens with a game you saved before, start a new one: some big changes call for it.",
+          "also": "hang freeze frozen stuck black screen crash bug"
+        },
+        "half": {
+          "title": "A change was left half done",
+          "text": "If the computer shuts down while Forge is saving, the project doesn't break: when you open it again, Forge finishes what was left to do.",
+          "steps": {
+            "again": "If it can't, a message appears at the top. Click [[project.stuck.retry]].",
+            "why": "If nothing changes, look at the details of the message: it's usually a file open in another program, or a full disk.",
+            "leave": "As a last resort, [[project.stuck.leave]]. Then go over the last things you did."
+          },
+          "also": "save lost power outage shutdown closed broken recover"
+        },
+        "pc": {
+          "title": "Setting up the computer doesn't work",
+          "steps": {
+            "again": "Make sure you have internet and click [[setup.prepare]] again: it picks up where it left off.",
+            "windows": "On Windows, accept the permission it asks for and, if it tells you to, restart and open Forge again."
+          },
+          "tip": "If it says it can't install Ubuntu, your computer's virtualization may be turned off. You turn it on in the BIOS.",
+          "also": "install setup wsl ubuntu tools permission administrator"
+        },
+        "emulator": {
+          "title": "The emulator doesn't open",
+          "steps": {
+            "open": "In [[nav.settings]], under [[settings.emulator]], choose the program again and click [[settings.save]]. If you've updated it or moved it to another folder, the old location no longer works."
+          },
+          "tip": "In the meantime you can open the game yourself: [[project.build]] leaves it in the project's folder, in a file that ends in .gba.",
+          "also": "mgba won't open play launch"
+        },
+        "log": {
+          "title": "Ask for help",
+          "steps": {
+            "open": "In [[nav.settings]], under [[settings.log]], click [[settings.openLog]]. That file tells what has been going on inside Forge.",
+            "tell": "Send it to whoever is helping you and tell them three things: what you were doing, what you expected and what happened.",
+            "project": "If they need to see your project, save it in a file for them: in [[copias.abrir]], [[copias.llevar.abrir]]."
+          },
+          "also": "support help log contact problem report"
+        }
+      }
+    }
+  }
+}

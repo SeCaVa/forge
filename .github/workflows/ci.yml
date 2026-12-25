@@ -1,0 +1,75 @@
+name: CI
+
+# Solo se lanza a mano: los minutos de GitHub se pagan. Las pruebas se pasan antes de subir nada y el instalador
+# se hace fuera (docs/DESARROLLO.md).
+on:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    name: Pruebas (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libmgba-dev libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Formato
+        run: cargo fmt --all --check
+      # Las pruebas del núcleo leen también motores de verdad: solo datos reales dan algo por bueno.
+      # El de los proyectos que ya existen (1.17.1) y los dos de los proyectos nuevos: en inglés y en castellano.
+      - name: Motores reales para las pruebas (pokeemerald-expansion)
+        run: |
+          git clone --depth 1 --branch expansion/1.17.1 https://github.com/rh-hideout/pokeemerald-expansion.git "$RUNNER_TEMP/motor-1.17.1"
+          git clone --depth 1 --branch expansion/1.18.0 https://github.com/rh-hideout/pokeemerald-expansion.git "$RUNNER_TEMP/motor-1.18.0"
+          git clone --depth 1 --branch v0.3 https://github.com/SeCaVa/pokeemerald-expansion-castellano.git "$RUNNER_TEMP/motor-castellano"
+      - name: Núcleo (Rust), también con cada motor real
+        run: |
+          for motor in 1.17.1 1.18.0 castellano; do
+            echo "::group::Motor $motor"
+            FORGE_TEST_DECOMP="$RUNNER_TEMP/motor-$motor" cargo test -p forge-core
+            echo "::endgroup::"
+          done
+      # En Windows la app no lee el proyecto archivo por archivo: pide muchos de golpe a un programa dentro de WSL.
+      # Aquí se hace lo mismo sin WSL, para que ese camino dé exactamente las mismas respuestas.
+      - name: Núcleo (Rust) leyendo los archivos de golpe, como en Windows
+        env:
+          FORGE_LEER_DE_GOLPE: 1
+        run: FORGE_TEST_DECOMP="$RUNNER_TEMP/motor-castellano" cargo test -p forge-core
+      - name: Comprobación de arranque (C)
+        run: gcc -O2 -Wall -Werror -DM_CORE_GBA tools/arranque/arranque.c -lmgba -o /tmp/arranque
+      - name: Interfaz (tipos y textos)
+        run: |
+          npx tsc --noEmit
+          npm test
+      - name: App de escritorio
+        run: cargo check -p secava-forge
+
+  windows:
+    name: Instalador de Windows
+    runs-on: windows-latest
+    needs: pruebas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tauri build --bundles nsis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secava-forge-windows
+          path: target/release/bundle/nsis/*.exe

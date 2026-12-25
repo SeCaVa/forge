@@ -1,0 +1,24 @@
+# Nunca subir ROMs, partidas ni parches de juegos
+*.gba
+*.gbc
+*.gb
+*.nds
+*.sav
+*.srm
+*.sa1
+*.ss[0-9]
+*.bps
+*.ups
+*.ips
+*.xdelta
+
+# Compilación
+node_modules/
+dist/
+target/
+src-tauri/target/
+
+# Sistema
+.DS_Store
+Thumbs.db
+src-tauri/gen/

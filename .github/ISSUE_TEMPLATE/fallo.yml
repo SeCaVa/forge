@@ -1,0 +1,82 @@
+name: Avisar de un fallo
+description: Algo de SeCaVa Forge no va, no se entiende o hace que el juego salga mal.
+title: "[Fallo] "
+labels: ["fallo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por avisar! Con estos datos puedo reproducir el fallo sin tener que preguntarte nada.
+        **No adjuntes nunca la ROM**, ni la original ni la de tu juego.
+        *English speakers: you can fill this form in English.*
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: ¿Qué falla?
+      options:
+        - "No se instala o no se abre"
+        - "«Preparar mi PC» no termina"
+        - "Sale un aviso de error en Forge"
+        - "«Probar», «Crear el juego» o «Compartir» fallan"
+        - "El juego se cuelga o sale mal"
+        - "Un texto se corta, tiene una errata o no se entiende"
+        - "Otro"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Forge
+      description: Sale arriba a la izquierda, debajo del nombre.
+      placeholder: "v0.1.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Tu Windows
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Otro sistema"
+    validations:
+      required: true
+  - type: dropdown
+    id: base
+    attributes:
+      label: ¿De qué juego parte tu proyecto?
+      options:
+        - "Esmeralda, en castellano"
+        - "Esmeralda, en inglés"
+        - "Rojo Fuego, en castellano"
+        - "Rojo Fuego, en inglés"
+        - "Todavía no tengo proyecto"
+    validations:
+      required: true
+  - type: textarea
+    id: que_paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué esperabas y qué salió. Si es un aviso, cópialo tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Cómo repetirlo?
+      description: Qué hiciste justo antes. ¿Pasa siempre o solo a veces?
+      placeholder: |
+        1. Entro en «Mapas» y abro mi pueblo
+        2. Pulso «Crear el juego»
+        3. Sale el aviso
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura o vídeo
+      description: Arrastra aquí la imagen.
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro de Forge
+      description: En «Ajustes», en «Registro de Forge», pulsa «Abrir». Antes de pegarlo, mira si sale tu nombre en alguna carpeta y bórralo si no quieres que se vea.
+      render: text

@@ -1,0 +1,82 @@
+name: Publicar
+
+# Prepara una versión de Forge para los demás: el instalador, firmado, y el aviso que leen las copias ya instaladas
+# para ponerse al día solas. No se lanza nunca solo: lo lanza a mano quien publica, y deja la versión en borrador.
+# Hasta que no se pulsa «Publish release» en GitHub, nadie la ve ni la recibe.
+#
+# Hace falta una vez: los secretos FORGE_CLAVE (la clave privada de `npx tauri signer generate`) y FORGE_CLAVE_PALABRA
+# (su contraseña), y la variable FORGE_CLAVE_PUBLICA. Quien pierda la clave no puede volver a actualizar las copias
+# que ya se instalaron: tendrían que bajarse el instalador a mano.
+
+on:
+  workflow_dispatch:
+    inputs:
+      novedades:
+        description: Qué trae esta versión, en palabras de quien usa Forge (se enseña al avisar)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    name: Instalador firmado, en borrador
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lo que hace falta para publicar
+        id: version
+        env:
+          CLAVE: ${{ secrets.FORGE_CLAVE }}
+          PUBLICA: ${{ vars.FORGE_CLAVE_PUBLICA }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$CLAVE" ] || [ -z "$PUBLICA" ]; then
+            echo "::error::Falta la clave con la que se firma Forge (secreto FORGE_CLAVE y variable FORGE_CLAVE_PUBLICA)."
+            exit 1
+          fi
+          version=$(node tools/publicar/version.mjs)
+          if gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' | grep -qx "v$version"; then
+            echo "::error::La versión $version ya está publicada o en borrador: cámbiala antes de publicar otra."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pruebas de la interfaz
+        run: |
+          npx tsc --noEmit
+          npm test
+      - name: Instalador
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.FORGE_CLAVE }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.FORGE_CLAVE_PALABRA }}
+          FORGE_CLAVE_PUBLICA: ${{ vars.FORGE_CLAVE_PUBLICA }}
+        run: |
+          node tools/publicar/publicada.mjs > publicada.json
+          npx tauri build --bundles nsis --config publicada.json
+      - name: El aviso para las copias instaladas
+        env:
+          NOVEDADES: ${{ inputs.novedades }}
+        run: node tools/publicar/aviso.mjs target/release/bundle/nsis salida
+      - name: En borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOVEDADES: ${{ inputs.novedades }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          printf '%s\n' "$NOVEDADES" > notas.md
+          gh release create "v$VERSION" salida/* --draft --title "SeCaVa Forge $VERSION" --notes-file notas.md --target "$GITHUB_SHA"

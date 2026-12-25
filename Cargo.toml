@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["crates/forge-core", "src-tauri"]
+
+[workspace.package]
+version = "0.1.3"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["SeCaVa"]
+repository = "https://github.com/SeCaVa/forge"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+
+# The tests read whole engines, picture by picture: without this they take ten times as long.
+[profile.test]
+opt-level = 1
